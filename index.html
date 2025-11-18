@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RetailX</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="login-container">
+    <div class="auth-grid">
+      <div class="login-box">
+        <div class="login-logo">RX</div>
+        <div class="login-title">RetailX</div>
+        <div class="login-subtitle">Sign in to your workspace</div>
+        <div style="margin-bottom:16px">
+          <label>Username</label>
+          <input id="loginUsername" placeholder="Enter username">
+        </div>
+        <div style="margin-bottom:24px">
+          <label>Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter password">
+        </div>
+        <button id="loginBtn" style="width:100%">Login</button>
+      </div>
+
+      <div class="login-box create-account-box">
+        <div class="login-title">Create Account</div>
+        <div class="login-subtitle"></div>
+        <div style="margin-bottom:16px">
+          <label>Name</label>
+          <input id="accountName" placeholder="Enter your name">
+        </div>
+        <div style="margin-bottom:16px">
+          <label>Email</label>
+          <input id="accountEmail" type="email" placeholder="you@company.com">
+        </div>
+        <div style="margin-bottom:16px">
+          <label>Password</label>
+          <input id="accountPassword" type="password" placeholder="Enter password">
+        </div>
+        <div style="margin-bottom:16px">
+          <label>Address</label>
+          <textarea id="accountAddress" placeholder="Enter your address" rows="2"></textarea>
+        </div>
+        <div style="margin-bottom:16px">
+          <label>Shop Name</label>
+          <input id="accountShop" placeholder="Enter shop name">
+        </div>
+        <div style="margin-bottom:24px">
+          <label>Pincode</label>
+          <input id="accountPincode" placeholder="Enter pincode" maxlength="6">
+        </div>
+        <button id="createAccountBtn" style="width:100%">Create Account</button>
+        <div class="muted" style="margin-top:16px;text-align:center">
+         
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARCODE SCANNER MODAL -->
+  <div id="barcodeModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal">×</button>
+      <h3 style="margin-bottom:16px">Barcode Scanner</h3>
+      <video id="video" autoplay></video>
+      <canvas id="canvas" style="display:none"></canvas>
+      <div id="scanResult" style="margin-top:16px;text-align:center;color:var(--accent);font-weight:600"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appContainer" class="app-container hidden">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">RX</div>
+        <div>
+          <div style="font-weight:600;font-size:16px">RetailX</div>
+          <div class="muted" style="font-size:11px">v2.1</div>
+        </div>
+      </div>
+      
+      <nav>
+        <div class="nav-item active" data-page="billing">
+          <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Billing
+        </div>
+        <div class="nav-item" data-page="analytics">
+          <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analytics
+        </div>
+        <div class="nav-item" data-page="customers">
+          <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          Customers
+        </div>
+        <div class="nav-item" data-page="payments">
+          <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          Payments
+        </div>
+        <div class="nav-item" data-page="products">
+          <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Inventory
+        </div>
+        <div class="nav-item" data-page="online">
+          <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          Go to Online
+        </div>
+        <div class="nav-item" data-page="taxreport">
+          <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Tax Report
+        </div>
+      </nav>
+      
+      <div style="margin-top:auto;padding-top:20px;border-top:1px solid var(--glass)">
+        <button id="logoutBtn" class="secondary" style="width:100%">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="header">
+        <h1 id="pageTitle">Billing</h1>
+        <div class="user-info">
+          <div>
+            <div style="font-weight:600" id="userName">RetailX User</div>
+            <div class="muted" style="font-size:12px" id="currentDate"></div>
+          </div>
+          <div class="user-avatar" id="userAvatar">R</div>
+        </div>
+      </div>
+
+      <!-- BILLING PAGE -->
+      <div id="billingPage" class="page active">
+        <div class="card">
+          <div class="card-title">Create Invoice</div>
+          <div class="grid grid-2" style="margin-bottom:16px">
+            <div>
+              <label>Customer Name</label>
+              <input id="billingCustomerName" placeholder="Enter customer name">
+            </div>
+            <div>
+              <label>Customer Phone</label>
+              <input id="billingCustomerPhone" placeholder="e.g. 9876543210">
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:16px;position:relative" class="barcode-input">
+            <span class="barcode-icon">📷</span>
+            <input id="barcodeInput" placeholder="Scan barcode or type product code" style="flex:1">
+            <button id="scanBarcode" class="secondary">Start Camera</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:16px">
+            <select id="cart_product" style="flex:1"></select>
+            <input id="cart_qty" type="number" min="1" value="1" style="width:80px">
+            <button id="addToCart">Add to Cart</button>
+          </div>
+          
+          <div id="cartList" style="min-height:200px"></div>
+          
+          <div style="background:var(--glass);padding:16px;border-radius:8px;margin-top:16px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="muted">Subtotal:</span>
+              <span id="cartSubtotal">₹0.00</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="muted">Tax:</span>
+              <span id="cartTax">₹0.00</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:20px;font-weight:700">
+              <span>Total:</span>
+              <span id="cartTotal">₹0.00</span>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <label>Payment Method</label>
+            <select id="paymentMethod">
+              <option value="cash">Cash</option>
+              <option value="card">Card/Debit Card</option>
+              <option value="online">Online (UPI/Card)</option>
+              <option value="pending">Pending (Credit)</option>
+            </select>
+          </div>
+
+          <div id="customerSelectDiv" class="hidden" style="margin-top:12px">
+            <label>Customer (for credit)</label>
+            <select id="customerSelect"></select>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:16px">
+            <button id="checkout" style="flex:1">Checkout</button>
+            <button id="downloadPDF" class="secondary">Download PDF</button>
+            <button id="clearCart" class="secondary">Clear Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS PAGE -->
+      <div id="analyticsPage" class="page">
+        <!-- Sales vs Target -->
+        <div class="card" style="margin-bottom:20px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div class="card-title" style="margin:0">Sales vs Target</div>
+            <button id="setTargetBtn" class="secondary small">Set Target</button>
+          </div>
+          <div class="grid grid-3" style="gap:20px">
+            <div>
+              <div class="muted" style="margin-bottom:8px">Daily Target</div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                <span style="font-weight:600" id="daily_sales">₹0</span>
+                <span class="muted">/ <span id="daily_target">₹0</span></span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="daily_progress" style="width:0%">0%</div>
+              </div>
+            </div>
+            <div>
+              <div class="muted" style="margin-bottom:8px">Weekly Target</div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                <span style="font-weight:600" id="weekly_sales">₹0</span>
+                <span class="muted">/ <span id="weekly_target">₹0</span></span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="weekly_progress" style="width:0%">0%</div>
+              </div>
+            </div>
+            <div>
+              <div class="muted" style="margin-bottom:8px">Monthly Target</div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                <span style="font-weight:600" id="monthly_sales">₹0</span>
+                <span class="muted">/ <span id="monthly_target">₹0</span></span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="monthly_progress" style="width:0%">0%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card animated-card" style="animation-delay:0.1s">
+            <div class="stat-label">Today's Sales</div>
+            <div class="stat-value" id="stat_today">₹0</div>
+            <div class="stat-change positive" id="stat_today_change">+0%</div>
+          </div>
+          <div class="stat-card animated-card" style="animation-delay:0.2s">
+            <div class="stat-label">This Month</div>
+            <div class="stat-value" id="stat_month">₹0</div>
+            <div class="stat-change positive" id="stat_month_change">+0%</div>
+          </div>
+          <div class="stat-card animated-card" style="animation-delay:0.3s">
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value" id="stat_total">₹0</div>
+          </div>
+          <div class="stat-card animated-card" style="animation-delay:0.4s">
+            <div class="stat-label">Total Products</div>
+            <div class="stat-value" id="stat_products">0</div>
+          </div>
+          <div class="stat-card animated-card" style="animation-delay:0.5s">
+            <div class="stat-label">Total Profit</div>
+            <div class="stat-value" id="stat_profit">₹0</div>
+            <div class="stat-change positive" id="stat_profit_margin">0% margin</div>
+          </div>
+        </div>
+
+        <!-- Advanced Chart -->
+        <div class="chart-container fade-in">
+          <div class="chart-header">
+            <div class="chart-title">Revenue Trend</div>
+            <div class="chart-tabs">
+              <div class="chart-tab active" data-period="7">7 Days</div>
+              <div class="chart-tab" data-period="30">30 Days</div>
+              <div class="chart-tab" data-period="90">90 Days</div>
+            </div>
+          </div>
+          <div class="chart-canvas" id="mainChart"></div>
+          <div class="chart-tooltip" id="chartTooltip">
+            <div class="tooltip-date"></div>
+            <div class="tooltip-value"></div>
+            <div class="tooltip-change"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">Top Selling Products</div>
+            <div id="topProducts"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Performance Metrics</div>
+            <div id="performanceMetrics">
+              <div class="metric-row">
+                <span class="metric-label">Average Order Value</span>
+                <span class="metric-value" id="metric_avg_order">₹0</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Total Transactions</span>
+                <span class="metric-value" id="metric_transactions">0</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Gross Margin</span>
+                <span class="metric-value" id="metric_margin">0%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Items Sold</span>
+                <span class="metric-value" id="metric_items_sold">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Sales by Category</div>
+          <div id="categoryChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Recent Transactions</div>
+          <div style="overflow-x:auto">
+            <table id="recentTransactions"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS PAGE -->
+      <div id="customersPage" class="page">
+        <div class="card">
+          <div class="card-title">Add Customer</div>
+          <div class="grid grid-3">
+            <div>
+              <label>Name</label>
+              <input id="cust_name" placeholder="Customer name">
+            </div>
+            <div>
+              <label>Phone</label>
+              <input id="cust_phone" placeholder="10-digit number">
+            </div>
+            <div>
+              <label>Email (optional)</label>
+              <input id="cust_email" type="email" placeholder="email@example.com">
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label>Address</label>
+            <textarea id="cust_address" placeholder="Customer address"></textarea>
+          </div>
+          <button id="addCustomer" style="margin-top:12px">Add Customer</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Loyal Customers</div>
+          <div class="muted" style="margin-bottom:16px">Customers ranked by purchase frequency and amount</div>
+          <div id="customersList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Send Messages</div>
+          <div class="muted" style="margin-bottom:16px"></div>
+          <div style="margin-bottom:12px">
+            <label>Select Customer</label>
+            <select id="msg_customer"></select>
+          </div>
+          <div style="margin-bottom:12px">
+            <label>Message</label>
+            <textarea id="msg_text" placeholder="Type your message here..."></textarea>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button id="sendSMS" class="secondary">Send SMS</button>
+            <button id="sendWhatsApp" class="secondary">Send WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS PAGE -->
+      <div id="paymentsPage" class="page">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Cash Payments</div>
+            <div class="stat-value" id="pay_cash">₹0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Online Payments</div>
+            <div class="stat-value" id="pay_online">₹0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pending (Credit)</div>
+            <div class="stat-value" id="pay_pending">₹0</div>
+          </div>
+        </div>
+
+        <!-- Payment Trend Chart -->
+        <div class="chart-container fade-in">
+          <div class="chart-header">
+            <div class="chart-title">Payment Methods Trend</div>
+            <div class="chart-tabs">
+              <div class="chart-tab active" data-payment-period="7">7 Days</div>
+              <div class="chart-tab" data-payment-period="30">30 Days</div>
+              <div class="chart-tab" data-payment-period="90">90 Days</div>
+            </div>
+          </div>
+          <div class="chart-canvas" id="paymentChart"></div>
+          <div class="chart-tooltip" id="paymentChartTooltip">
+            <div class="tooltip-date"></div>
+            <div class="tooltip-value"></div>
+            <div class="tooltip-breakdown"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Payment Breakdown</div>
+          <div style="overflow-x:auto">
+            <table id="paymentTable">
+              <thead>
+                <tr>
+                  <th>Invoice ID</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Customer</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="paymentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Pending Payments (Credits)</div>
+          <div id="pendingPaymentsList"></div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS PAGE -->
+      <div id="productsPage" class="page">
+        <div class="card">
+          <div class="card-title">Product Management</div>
+          <div class="grid grid-2">
+            <div>
+              <label>Product Name</label>
+              <input id="p_name" placeholder="e.g. Nescafe 200g">
+            </div>
+            <div>
+              <label>Barcode</label>
+              <input id="p_barcode" placeholder="Enter or scan barcode">
+            </div>
+            <div>
+              <label>Category</label>
+              <input id="p_cat" placeholder="Grocery">
+            </div>
+            <div>
+              <label>Sale Price (₹)</label>
+              <input id="p_price" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div>
+              <label>Cost Price (₹)</label>
+              <input id="p_cost" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div>
+              <label>GST %</label>
+              <select id="p_gst"><option>0</option><option>5</option><option>12</option><option>18</option><option>28</option></select>
+            </div>
+            <div>
+              <label>Quantity</label>
+              <input id="p_qty" type="number" min="0" value="0">
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:16px">
+            <button id="addProduct">Save Product</button>
+            <button id="clearForm" class="secondary small">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div class="card-title" style="margin:0">Products Inventory</div>
+            <input id="search" placeholder="Search products..." style="width:300px;margin:0">
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Stock Management</div>
+          <div class="muted" style="margin-bottom:12px">Add stock to existing products</div>
+          <div style="display:flex;gap:8px">
+            <select id="recv_product" style="flex:1"></select>
+            <input id="recv_qty" type="number" min="1" value="1" style="width:100px" placeholder="Qty">
+            <button id="recv_btn">Add Stock</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GO TO ONLINE PAGE -->
+      <div id="onlinePage" class="page">
+        <div class="card">
+          <div class="card-title">Products Ready for Online Selling</div>
+          <div class="muted" style="margin-bottom:16px">Products with good stock levels recommended for online platforms</div>
+          <div id="onlineProductsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Low Stock Items</div>
+          <div class="muted" style="margin-bottom:16px">Restock these items before listing online</div>
+          <div id="lowStockList"></div>
+        </div>
+      </div>
+
+      <!-- TAX REPORT PAGE -->
+      <div id="taxreportPage" class="page">
+        <div class="card">
+          <div class="card-title">Generate Tax Report</div>
+          <div class="grid grid-3">
+            <div>
+              <label>From Date</label>
+              <input id="tax_from" type="date">
+            </div>
+            <div>
+              <label>To Date</label>
+              <input id="tax_to" type="date">
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <button id="generateTaxReport" style="width:100%">Generate Report</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Tax Summary</div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Sales</div>
+              <div class="stat-value" id="tax_total_sales">₹0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">GST 5%</div>
+              <div class="stat-value" id="tax_gst5">₹0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">GST 12%</div>
+              <div class="stat-value" id="tax_gst12">₹0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">GST 18%</div>
+              <div class="stat-value" id="tax_gst18">₹0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">GST 28%</div>
+              <div class="stat-value" id="tax_gst28">₹0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Tax</div>
+              <div class="stat-value" id="tax_total">₹0</div>
+            </div>
+          </div>
+          <button id="downloadTaxReport" style="margin-top:16px">Download Tax Report (CSV)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Tax Details by Transaction</div>
+          <div style="overflow-x:auto">
+            <table id="taxDetailsTable">
+              <thead>
+                <tr>
+                  <th>Invoice ID</th>
+                  <th>Date</th>
+                  <th>Subtotal</th>
+                  <th>Tax Amount</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="taxDetailsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="api/api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
